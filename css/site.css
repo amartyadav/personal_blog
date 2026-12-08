@@ -228,3 +228,26 @@ html[data-theme="dark"] .site-map dd,
 html[data-theme="dark"] .offduty { color: #aaa; }
 html[data-theme="dark"] .bio dd { border-left-color: #ff6b6b; }
 html[data-theme="dark"] .bio dt { color: #999; }
+
+/* ---------- 5. Recent posts (filled by /js/recent-posts.js) ---------- */
+.recent-posts { list-style: none; padding: 0; margin: 8px 0; }
+.recent-posts li {
+    display: grid;
+    grid-template-columns: 6.6em 1fr;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ccc;
+}
+.recent-posts li:last-child { border-bottom: none; }
+.recent-posts time,
+.recent-posts .recent-section {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.82em;
+    color: #888;
+}
+.recent-posts time { padding-top: 2px; }
+.recent-posts .recent-section { margin-left: 8px; white-space: nowrap; }
+.recent-posts .recent-section::before { content: "#"; }
+html[data-theme="dark"] .recent-posts li { border-bottom-color: #333; }
+html[data-theme="dark"] .recent-posts time,
+html[data-theme="dark"] .recent-posts .recent-section { color: #999; }

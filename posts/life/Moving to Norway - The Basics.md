@@ -1,3 +1,6 @@
+---
+date: 2026-12-08
+---
 # Moving to Norway - The Basics
 
 It has been 9 days now since I moved to Oslo, Norway, from India for my employment at Universitetet i Oslo as a PhD Research Fellow. I wanted to write this mini blog post to perhaps help or give guidance to anyone moving here from abroad (non-EU, non-EEA and non-European people would benefit from this more than anyone else, I reckon) about the trivial stuff that I struggled with, and which did not seem very trivial until it got sorted.

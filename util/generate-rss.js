@@ -1,14 +1,15 @@
 const fs = require('fs');
 const path = require('path');
-const glob = require('glob');
 const { JSDOM } = require('jsdom');
-const { extractPost } = require('./generate-blog-index');
+const { extractPost, listFiles } = require('./generate-blog-index');
 
 // Generates one feed for the whole blog plus one per section:
 //   rss.xml          everything
 //   rss-tech.xml     Tech
 //   rss-life.xml     Life & Literature
 //   rss-general.xml  Society & General
+// plus posts.json: every post, newest first, for the "recent posts" lists on
+// the homepage and blog page (rendered by /js/recent-posts.js).
 //
 // Sources:
 //   posts/*.html      hand-written posts; need <meta name="date"> and
@@ -72,9 +73,9 @@ function fromMarkdown(filePath, section, viewer) {
 
 function collectItems() {
   return [
-    ...glob.sync('posts/*.html').map(fromHtml),
-    ...glob.sync('posts/tech/*.md').map(f => fromMarkdown(f, 'tech', 'tech-post.html')),
-    ...glob.sync('posts/life/*.md').map(f => fromMarkdown(f, 'life', 'life-post.html')),
+    ...listFiles('posts', '.html').map(fromHtml),
+    ...listFiles('posts/tech', '.md').map(f => fromMarkdown(f, 'tech', 'tech-post.html')),
+    ...listFiles('posts/life', '.md').map(f => fromMarkdown(f, 'life', 'life-post.html')),
   ].filter(Boolean).sort((a, b) => b.date - a.date);
 }
 
@@ -113,6 +114,15 @@ function generateRSS() {
     fs.writeFileSync(feed.file, renderFeed(feed, subset));
   }
   console.log(`RSS feeds generated (${items.length} items across ${FEEDS.length} feeds)`);
+
+  const manifest = items.map(i => ({
+    title: i.title,
+    date: i.date.toISOString().slice(0, 10),
+    section: i.section,
+    url: i.link.replace(websiteUrl, ''),
+  }));
+  fs.writeFileSync('posts.json', JSON.stringify(manifest, null, 2) + '\n');
+  console.log(`Generated posts.json (${manifest.length} posts)`);
 }
 
 if (require.main === module) {

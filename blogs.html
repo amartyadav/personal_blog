@@ -92,6 +92,9 @@
 
         /* Sections */
         .blog-section { margin-top: 30px; }
+        .latest { margin: 16px 0 24px; }
+        .latest h3 { margin: 0 0 4px; font-size: 1em; }
+        .latest:has(.recent-posts:empty) { display: none; }
         .blog-section[hidden] { display: none; }
 
         .intro-note {
@@ -191,6 +194,11 @@
     <h2>Blog</h2>
     <p>Everything I write, in one place: technical deep-dives from my work, literature and personal writing,
         and essays on society, technology, and the issues that matter to me.</p>
+
+    <section class="latest" aria-labelledby="latest-heading">
+        <h3 id="latest-heading">Latest</h3>
+        <ol class="recent-posts" data-recent-posts="3"></ol>
+    </section>
 
     <nav class="section-nav" aria-label="Blog sections">
         <a href="#all" data-section="all">All</a>
@@ -410,6 +418,7 @@
         <p class="site-links"><a href="/research.html">research</a> · <a href="/machines.html">machines</a> · <a href="/uses.html">uses</a> · <a href="/now.html">now</a> · <a href="/rss.xml">rss</a> · <a href="/humans.txt">humans.txt</a></p>
     </footer>
     <script src="/js/footer.js" defer></script>
+    <script src="/js/recent-posts.js" defer></script>
 </body>
 
 </html>

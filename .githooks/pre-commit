@@ -1,4 +1,10 @@
 #!/bin/sh
-# Stamp the site's "last updated" date into js/footer.js on every commit.
-# Enable once per clone with:  git config core.hooksPath .githooks
-node util/stamp-last-updated.js >/dev/null && git add js/footer.js
+# Runs on every commit. Enable once per clone with:  git config core.hooksPath .githooks
+#
+#  1. Regenerate the blog manifests and RSS feeds, so a new post in posts/
+#     shows up on the blog page, the "recent posts" lists and the feeds.
+#  2. Stamp the site's "last updated" date into js/footer.js.
+npm run --silent build >/dev/null &&
+  git add posts.json tech-posts.json life-posts.json rss.xml rss-tech.xml rss-life.xml rss-general.xml &&
+  node util/stamp-last-updated.js >/dev/null &&
+  git add js/footer.js

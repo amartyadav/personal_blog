@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const glob = require('glob');
 
 // Blog sections: each markdown directory maps to a JSON manifest the
 // blogs.html listing page fetches at runtime.
@@ -33,6 +32,12 @@ function parseFrontMatter(raw) {
     }
   }
   return { data, body: raw.slice(match[0].length) };
+}
+
+// Files in `dir` ending in `ext`, sorted; [] if the directory doesn't exist.
+function listFiles(dir, ext) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith(ext)).sort().map(f => path.join(dir, f));
 }
 
 function estimateReadTime(text) {
@@ -80,7 +85,7 @@ function extractPost(filePath) {
 
 function generateBlogIndex() {
   for (const { dir, out } of sections) {
-    const files = glob.sync(`${dir}/*.md`);
+    const files = listFiles(dir, '.md');
     const posts = files
       .map(extractPost)
       .sort((a, b) => b._sort - a._sort)
@@ -94,5 +99,5 @@ function generateBlogIndex() {
 if (require.main === module) {
   generateBlogIndex();
 } else {
-  module.exports = { generateBlogIndex, extractPost };
+  module.exports = { generateBlogIndex, extractPost, listFiles };
 }

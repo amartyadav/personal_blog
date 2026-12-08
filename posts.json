@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Moving to Norway - The Basics",
+    "date": "2026-12-08",
+    "section": "life",
+    "url": "/life-post.html?post=Moving%20to%20Norway%20-%20The%20Basics"
+  },
+  {
+    "title": "Aberdeen",
+    "date": "2026-07-23",
+    "section": "life",
+    "url": "/life-post.html?post=Aberdeen"
+  },
+  {
+    "title": "High-Fidelity Thermal Analysis: Benchmarking Posit Arithmetic on the UTTUNGA Platform",
+    "date": "2026-03-12",
+    "section": "tech",
+    "url": "/posts/post3.html"
+  },
+  {
+    "title": "The Nostalgia of the Old Internet and Low Tech – Part 1",
+    "date": "2025-11-21",
+    "section": "general",
+    "url": "/posts/post2.html"
+  },
+  {
+    "title": "\"I Don't Have Anything to Hide\" — The Dangerous Myth",
+    "date": "2025-03-22",
+    "section": "general",
+    "url": "/posts/post1.html"
+  }
+]
