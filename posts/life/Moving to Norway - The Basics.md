@@ -46,7 +46,7 @@ In my case, I needed an electronic ID (and fast) to order a Tax Card for myself.
 
 MinID, BankID and BuypassID are the three forms of electronic IDs here (and there is also that insignificant 4th one which only works on Windows machines, so I won’t even bother to name it). The first two are free (well, sort of, since opening a bank account without a BankID, at least at DNB bank, costs around 950 NOK), while BuypassID comes from a private vendor and costs around 1300 NOK.
 
-Given that information, MinID sounds like the most obvious choice, right? Yeah, but no. MinID is not rated ‘high’ on the security level and therefore cannot be used for most of the public services like GP, Tax Card, etc. You need a high security level electronic ID for that, like the BankID and BuypassID.
+Given that information, MinID sounds like the most obvious choice, right? Yeah, but no. MinID is not rated ‘high’ on the security level and therefore cannot be used for most of the public services like GP, Tax Info etc. You need a high security level electronic ID for that, like the BankID and BuypassID.
 
 So I had two options: I could wait for 4-6 weeks (the amount of time it takes for me to go to the DNB bank branch and do my verification and then for them to process my application) to have a bank account, and in turn a BankID. And then use that BankID to order a tax card so that 50% of my monthly salary is not deducted (it can be reclaimed later). Or I could just pay around 1300 NOK to get a BuypassID in 15 minutes and be able to order my Tax Card immediately and sign up for the GP. I went with the latter. Read Part 4 to understand that procedure.
 
