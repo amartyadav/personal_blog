@@ -25,7 +25,7 @@
   "description": "",
   "dependencies": {
     "express": "^4.22.2",
-    "jsdom": "^26.0.0"
+    "jsdom": "^31.3.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.9"
